@@ -1,0 +1,24 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const productsRouter = require('./routes/products');
+const { Category } = require('./models');
+const app = express();
+app.set('trust proxy', 1);
+app.use(helmet());
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:3000,http://127.0.0.1:3000').split(',').map(s => s.trim()).filter(Boolean);
+app.use(cors({ origin(origin, callback) { callback(null, !origin || allowedOrigins.includes(origin)); } }));
+app.use(express.json({ limit: '32kb' }));
+app.use('/api/products', productsRouter);
+app.use('/api/auth', require('./routes/auth'));
+app.get('/api/categories', async (req, res) => res.json({ success: true, message: 'Categorías obtenidas correctamente', data: await Category.findAll({ order: [['nombre', 'ASC']] }) }));
+app.get('/', (req, res) => res.json({ message: 'API E-commerce funcionando' }));
+app.get('/health', async (req, res) => { await require('./config/database').authenticate(); res.json({ status: 'ok', database: 'mysql' }); });
+app.use((req, res) => res.status(404).json({ success: false, message: 'Ruta no encontrada', data: null }));
+app.use((error, req, res, next) => {
+  console.error('Error:', error.name);
+  const status = error.name === 'SequelizeUniqueConstraintError' ? 409 : error.name === 'SequelizeValidationError' || error.type === 'entity.parse.failed' ? 400 : 500;
+  res.status(status).json({ success: false, message: status === 500 ? 'Error interno del servidor' : status === 409 ? 'El registro ya existe' : 'Datos inválidos', data: null });
+});
+module.exports = app;
