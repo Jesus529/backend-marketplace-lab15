@@ -1,5 +1,13 @@
 # Laboratorio 15 Mini Marketplace
 
+Aplicación: https://frontend-marketplace-lab15-indol.vercel.app
+
+Backend: https://backend-marketplace-lab15-jesus529.onrender.com
+
+Repositorios: https://github.com/Jesus529/backend-marketplace-lab15 y https://github.com/Jesus529/frontend-marketplace-lab15
+
+Los cinco productos de demostración se importaron desde el archivo original sql/init-1.sql. Las credenciales de prueba se entregan en el informe privado, fuera del código.
+
 Implementación basada en la guía GLAB S15 con Express, Sequelize, MySQL y Next.js App Router. Conserva ProductStore, los campos nombre, precio y descripcion, la estructura del backend y la respuesta `{ success, message, data }`.
 
 ## Ejecutar
