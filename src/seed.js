@@ -23,11 +23,11 @@ async function seed() {
     await sequelize.query(insert);
   }
   const supplements = [
-    ['Laptop Lenovo IdeaPad 3', 'Computadoras', 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600'],
-    ['Mouse Logitech M280', 'Accesorios', 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=600'],
-    ['Monitor Samsung 27"', 'Monitores', 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600'],
-    ['Teclado Redragon Kumara K552', 'Accesorios', 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600'],
-    ['Audífonos Sony WH-CH510', 'Audio', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600']
+    ['Laptop Lenovo IdeaPad 3', 'Computadoras', 'https://frontend-marketplace-lab15-indol.vercel.app/images/products/lenovo.jpg'],
+    ['Mouse Logitech M280', 'Accesorios', 'https://frontend-marketplace-lab15-indol.vercel.app/images/products/logitech.png'],
+    ['Monitor Samsung 27"', 'Monitores', 'https://frontend-marketplace-lab15-indol.vercel.app/images/products/samsung.jpg'],
+    ['Teclado Redragon Kumara K552', 'Accesorios', 'https://frontend-marketplace-lab15-indol.vercel.app/images/products/redragon.png'],
+    ['Audífonos Sony WH-CH510', 'Audio', 'https://frontend-marketplace-lab15-indol.vercel.app/images/products/sony.png']
   ];
   for (const [nombre, category, ImageUrl] of supplements) {
     const product = await Product.findOne({ where: { nombre } });
