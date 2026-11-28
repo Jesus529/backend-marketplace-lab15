@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: ['.env', '/etc/secrets/marketplace.env'] });
 const app = require('./app');
 const sequelize = require('./config/database');
 const { Role } = require('./models');
